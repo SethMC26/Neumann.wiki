@@ -1,4 +1,26 @@
-Design 
+Design good 
+```mermaid 
+flowchart TD
+        start(("Start"))
+        start --> view["User View"]
+        view-- Button Pressed --> loadButton(["Load Button"])
+        loadButton --> load{"Error?"}
+        load-- Error occured --> error
+        error["Error Popup"]-- Popup closed --> view
+
+        model@{ shape: cyl, label: "Model" }
+        load-- Dataset loaded --> model
+
+        model-- Render new visualization --> render
+        render["Render Chart3D"]-- Update View with new chart --> view
+        
+        view-- Button Pressed-->changeDim["Change Dimension Button"]
+        changeDim-- Change dim -->dimChange{"error?"}
+        dimChange-- Error occured -->errorA
+        dimChange-- Change Dimensions -->model
+```
+
+Design bad
 
 ```mermaid
 stateDiagram-v2
