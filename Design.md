@@ -1,22 +1,37 @@
-Design good 
+Design good
+```mermaid
+flowchart TD
+        start(("Start"))
+        start --> view["User View"]
+        view-- Button Pressed --> loadButton(["Load Button"])
+        loadButton-- File selected --> model
+        model-- Error loading dataset --> error
+        error["Error Popup"]-- Popup closed --> view
+
+        model@{ shape: cyl, label: "Model" }
+
+        model-- Render new visualization --> render
+        render["Render Chart3D"]-- Update View with new chart --> view
+        view-- Button Pressed-->changeDim["Change Dimension Button"]
+        changeDim-- Dimension selected-->model
+        model-- Error changing dimension -->error
+```
+Design okay 
 ```mermaid 
 flowchart TD
         start(("Start"))
         start --> view["User View"]
         view-- Button Pressed --> loadButton(["Load Button"])
         loadButton --> load{"Error?"}
-        load-- Error occured --> error
+        load-- Error message --> error
         error["Error Popup"]-- Popup closed --> view
-
         model@{ shape: cyl, label: "Model" }
         load-- Dataset loaded --> model
-
         model-- Render new visualization --> render
         render["Render Chart3D"]-- Update View with new chart --> view
-        
         view-- Button Pressed-->changeDim["Change Dimension Button"]
-        changeDim-- Change dim -->dimChange{"error?"}
-        dimChange-- Error occured -->errorA
+        changeDim-->dimChange{"error?"}
+        dimChange-- Error message -->error
         dimChange-- Change Dimensions -->model
 ```
 
