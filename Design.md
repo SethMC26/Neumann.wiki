@@ -1,3 +1,34 @@
+Entity relationship
+```mermaid
+erDiagram
+	dataset {
+		String url
+	}
+
+	headers {
+		String[] column_name  ""  
+	}
+
+	row {
+		int id  ""  
+		double x  ""  
+		double y  ""  
+		double z  ""  
+	}
+
+	user||--||dataset:"loads"
+	dataframe||--||dataset:"ingests"
+	dataframe||--|{headers:"contains"
+	currDataDisplayed||--||dataframe:"Slices"
+	currDataDisplayed||--||rows:"parses"
+    rows||--|{row: "contains"
+    user||--|| axes: "sets"
+    axes||--||currDataDisplayed: "determines"
+
+    user||--|| chart : "sees"
+    chart||--|| rows : "consumes"
+
+```
 Design good
 ```mermaid
 flowchart TD
