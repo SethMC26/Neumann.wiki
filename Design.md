@@ -53,17 +53,19 @@ flowchart TD
         start(("Start"))
         start --> view["User View"]
         view-- Button Pressed --> loadButton(["Load Button"])
-        loadButton --> load{"Error?"}
-        load-- Error message --> error
+        loadButton-- File selected --> ingest["Load and Parse dataset"]
+        ingest-- Store data and headers --> model
+        model-- Unexpected Error --> error
         error["Error Popup"]-- Popup closed --> view
+
         model@{ shape: cyl, label: "Model" }
-        load-- Dataset loaded --> model
-        model-- Render new visualization --> render
+
         render["Render Chart3D"]-- Update View with new chart --> view
         view-- Button Pressed-->changeDim["Change Dimension Button"]
-        changeDim-->dimChange{"error?"}
-        dimChange-- Error message -->error
-        dimChange-- Change Dimensions -->model
+        changeDim-- Change charted axis-->model
+
+
+        model-- Render new visualization --> render
 ```
 
 Design bad
