@@ -4,29 +4,33 @@ erDiagram
 	dataset {
 		String url
 	}
-
 	headers {
 		String[] column_name  ""  
 	}
-
 	row {
 		int id  ""  
 		double x  ""  
 		double y  ""  
 		double z  ""  
 	}
-
-	user||--||dataset:"loads"
-	dataframe||--||dataset:"ingests"
-	dataframe||--|{headers:"contains"
+    axes {
+        x String "header"
+        y String "header"
+        z String "header"
+    }
+	user||--||filepicker:"Presses Button"
+    filepicker||--||iCloud: "Gets File URL"
+    filepicker||--||localFileSystem: "Gets File URL"
+    iCloud||--o{dataset: "Stores"
+    localFileSystem||--o{dataset: "Stores"
+	dataframe||--||dataset: "loads"
+	dataframe||--|{headers:"Contains"
 	currDataDisplayed||--||dataframe:"Slices"
-	currDataDisplayed||--||rows:"parses"
-    rows||--|{row: "contains"
-    user||--|| axes: "sets"
-    axes||--||currDataDisplayed: "determines"
-
-    user||--|| chart : "sees"
-    chart||--|| rows : "consumes"
+	rows||--||currDataDisplayed:"Parses"
+    rows||--|{row: "Contains"
+    user||--|| axes: "Sets"
+    axes||--||currDataDisplayed: "Determines"
+    chart||--|| rows : "Consumes"
 
 ```
 Design good
