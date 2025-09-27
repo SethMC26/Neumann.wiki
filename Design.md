@@ -33,25 +33,8 @@ erDiagram
     chart||--|| rows : "Consumes"
 
 ```
-Design good
-```mermaid
-flowchart TD
-        start(("Start"))
-        start --> view["User View"]
-        view-- Button Pressed --> loadButton(["Load Button"])
-        loadButton-- File selected --> model
-        model-- Error loading dataset --> error
-        error["Error Popup"]-- Popup closed --> view
 
-        model@{ shape: cyl, label: "Model" }
-
-        model-- Render new visualization --> render
-        render["Render Chart3D"]-- Update View with new chart --> view
-        view-- Button Pressed-->changeDim["Change Dimension Button"]
-        changeDim-- Dimension selected-->model
-        model-- Error changing dimension -->error
-```
-Design okay 
+State Diagram 
 ```mermaid 
 flowchart TD
         start(("Start"))
@@ -65,7 +48,7 @@ flowchart TD
         model@{ shape: cyl, label: "Model" }
 
         render["Render Chart3D"]-- Update View with new chart --> view
-        view-- Button Pressed-->changeDim["Change Dimension Button"]
+        view-- Button Pressed-->changeDim(["Change Dimension Button"])
         changeDim-- Change charted axis-->model
 
 
