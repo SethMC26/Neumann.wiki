@@ -14,22 +14,30 @@ erDiagram
 		double z  ""  
 	}
     axes {
-        x String "header"
-        y String "header"
-        z String "header"
+        x AxisInfo 
+        y AxisInfo
+        z AxisInfo
     }
+	axesInfo {
+		header String
+		max Doube
+		min Double
+		steps Double
+	}
+	
 	user||--||filepicker:"Presses Button"
     filepicker||--||iCloud: "Gets File URL"
     filepicker||--||localFileSystem: "Gets File URL"
     iCloud||--o{dataset: "Stores"
     localFileSystem||--o{dataset: "Stores"
+	user||--|| axes: "Sets"
+	rows||--||axes: "Determines"
+	axes||--|{axesInfo: "Contains"
 	dataframe||--||dataset: "loads"
 	dataframe||--|{headers:"Contains"
-	currDataDisplayed||--||dataframe:"Slices"
-	rows||--||currDataDisplayed:"Parses"
+	rows||--||dataframe:"Parses"
     rows||--|{row: "Contains"
-    user||--|| axes: "Sets"
-    axes||--||currDataDisplayed: "Determines"
+    
     chart||--|| rows : "Consumes"
 
 ```
